@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foro Anime | Ranking de Vistas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* RESET BÁSICO */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-color: #0d0d12;
+            --card-bg: #1a1a24;
+            --text-main: #ffffff;
+            --text-muted: #a0a0b5;
+            --accent-1: #ff2a5f;
+            --accent-2: #ff7e40;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px; /* Contenedor un poco más estrecho para centrar la pantalla */
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* --- CABECERA --- */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 1s ease;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, var(--accent-1), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 20px rgba(255, 42, 95, 0.2);
+            line-height: 1.2;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+        }
+
+        /* --- PANTALLA ÚNICA DE VIDEO --- */
+        .tv-screen {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 20px;
+            width: 100%;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(255, 42, 95, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease backwards;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Efecto cuando se reproduce un video */
+        .tv-screen.active {
+            border-color: rgba(255, 42, 95, 0.5);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 42, 95, 0.3);
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: #000;
+            aspect-ratio: 16/9; /* Mantiene proporción de video */
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            outline: none;
+        }
+
+        #video-title {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        #video-title.active-title {
+            color: var(--text-main);
+        }
+
+        /* --- BOTONES --- */
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .btn {
+            background: #232330;
+            color: var(--text-main);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            font-family: inherit;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            flex: 1; /* Para que todos tengan un ancho similar */
+            min-width: 150px;
+            max-width: 200px;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            z-index: -1;
+            transition: opacity 0.3s ease;
+            opacity: 0;
+        }
+
+        .btn:hover, .btn.selected {
+            transform: translateY(-5px);
+            border-color: transparent;
+            box-shadow: 0 8px 25px rgba(255, 42, 95, 0.4);
+            color: #fff;
+        }
+
+        .btn:hover::before, .btn.selected::before {
+            opacity: 1;
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        /* ANIMACIONES */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2.2rem; }
+            .btn { min-width: 45%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- CABECERA -->
+        <header>
+            <h1>¿No sabes qué anime ver?</h1>
+            <p>Aquí tienes el ranking de los cuatro animes más vistos</p>
+        </header>
+
+        <!-- PANTALLA PRINCIPAL ÚNICA -->
+        <main class="tv-screen" id="tv-container">
+            <div class="video-wrapper">
+                <!-- Se asigna la portada. El source está vacío hasta que se elija una opción -->
+                <video id="main-player" controls poster="Portada.jpg">
+                    <source id="video-source" src="" type="video/mp4">
+                    Tu navegador no soporta videos HTML5.
+                </video>
+            </div>
+            <h3 id="video-title">Esperando selección...</h3>
+        </main>
+
+        <!-- BOTONES -->
+        <section class="action-buttons">
+            <button class="btn" id="btn-1" onclick="cambiarAnime(1)">Opción 1</button>
+            <button class="btn" id="btn-2" onclick="cambiarAnime(2)">Opción 2</button>
+            <button class="btn" id="btn-3" onclick="cambiarAnime(3)">Opción 3</button>
+            <button class="btn" id="btn-4" onclick="cambiarAnime(4)">Opción 4</button>
+        </section>
+    </div>
+
+    <!-- LÓGICA JAVASCRIPT -->
+    <script>
+        // Diccionario que vincula cada opción con su archivo de video y título
+        const catalogoAnimes = {
+            1: { archivo: 'Frieren.MP4', titulo: '#1 - Frieren' },
+            2: { archivo: 'jujutsu.MP4', titulo: '#2 - Jujutsu Kaisen' },
+            3: { archivo: 'kimetsu.MP4', titulo: '#3 - Kimetsu no Yaiba' },
+            4: { archivo: 'dadadan.MP4', titulo: '#4 - Dandadan' }
+        };
+
+        function cambiarAnime(opcion) {
+            // Obtener elementos del DOM
+            const reproductor = document.getElementById('main-player');
+            const tituloVideo = document.getElementById('video-title');
+            const contenedorTv = document.getElementById('tv-container');
+            
+            // 1. Cambiar la fuente del video
+            reproductor.src = catalogoAnimes[opcion].archivo;
+            
+            // 2. Cambiar el texto debajo del video
+            tituloVideo.textContent = catalogoAnimes[opcion].titulo;
+            tituloVideo.classList.add('active-title');
+
+            // 3. Efectos visuales de "Encendido"
+            contenedorTv.classList.add('active');
+
+            // 4. Marcar el botón presionado como "seleccionado"
+            document.querySelectorAll('.btn').forEach(btn => btn.classList.remove('selected'));
+            document.getElementById(`btn-${opcion}`).classList.add('selected');
+
+            // 5. Reproducir automáticamente el video seleccionado
+            reproductor.play().catch(e => console.log("Auto-play bloqueado por el navegador hasta interactuar."));
+        }
+    </script>
+
+</body>
+</html>
